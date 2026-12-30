@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "record_labels": ["Record ID", "单据编号", "项目编号"],
+  "fields": [
+    {"id":"total","labels":["Total","总金额","合计金额"],"kind":"amount"},
+    {"id":"due_date","labels":["Due date","截止日期","交付日期"],"kind":"date"},
+    {"id":"revision","labels":["Revision","版本"],"kind":"version"},
+    {"id":"supplier","labels":["Supplier ID","供应商编号"],"kind":"identifier"}
+  ]
+}
