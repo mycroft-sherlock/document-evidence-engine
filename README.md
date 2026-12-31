@@ -1,5 +1,18 @@
 # 文档证据引擎 · Document Evidence Engine v0.4.0
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Preview release](https://img.shields.io/badge/release-v0.4.0-blue.svg)](https://github.com/mycroft-sherlock/document-evidence-engine/releases/tag/v0.4.0)
+
+**Try in 3 minutes / 三分钟先看真实报告：** 245 synthetic PDFs; trace explicit field differences to source page, text line and record ID. 245 份合成 PDF，逐条追溯字段差异来源。
+
+[快速上手 · Quickstart](QUICKSTART.md) · [Download preview · 下载预览版](https://github.com/mycroft-sherlock/document-evidence-engine/releases/tag/v0.4.0) · [Tester feedback · 试用反馈](https://github.com/mycroft-sherlock/document-evidence-engine/discussions/1)
+
+[![Watch the bilingual demonstration / 观看真实报告演示](document-evidence-engine-demo-cover.png)](https://github.com/mycroft-sherlock/document-evidence-engine/raw/refs/heads/main/document-evidence-engine-demo.mp4)
+
+[Watch or download the demo video / 观看或下载短片（无声双语字幕）](https://github.com/mycroft-sherlock/document-evidence-engine/raw/refs/heads/main/document-evidence-engine-demo.mp4)
+
+MIT applies to original project software and documentation as described in [third-party notices](THIRD-PARTY.md). The accepted historical release tag and ZIP remain unchanged. / 原创部分按 MIT 授权，第三方内容遵循原许可；历史标签及已验收 ZIP 不变。
+
+
 **不是聊天机器人，也不是简单 PDF 阅读器。** 把数百份 PDF 的可提取文本建立本地 SQLite 索引；用明确的记录编号和字段规则，识别跨文档的金额、日期、版本、编号差异。每条发现都有相对文件路径、PDF 物理页、提取文本行、记录锚点与 SHA256。没有依据就标为待核查，而不是猜测。
 
 **v0.4 新增：** 离线证据复核台账，支持筛选、批量填写人工结论、理由和审阅者，导出并验证决定。证据指纹变化自动标记旧记录过期，必须重新审阅；未再检出的历史记录保持可查但不能重新写判断。
