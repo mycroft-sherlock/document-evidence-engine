@@ -66,3 +66,12 @@ Current group ID hashes (kind, record, field, unit); its evidence token addition
 Current evidence view lists physical page, literal source/recognition line, hashes and OCR coordinates if present, but never copies additional full scan images into review output. Use the linked-by-reference original audit report and PDF for visual review. Ledger events are human-supplied observations, not digital signatures or independently validated identities/facts. Keep trusted local encrypted storage if needed; plaintext JSON can contain sensitive notes. History and evidence-line verification are integrity auxiliaries, not legal proof or a tamper-resistant multiuser ledger. Do not concurrently apply batches from stale copies; preserve each previous ledger and regenerate a fresh batch against the latest intended ledger.
 
 `python -m unittest -v test_core test_ocr test_history test_review` and `python review_demo.py NEW_DEMO_FOLDER` use actual synthetic historical-audit snapshots in sample-evidence.zip. Browser demo tests include actual JSON export and CLI import; open sample-evidence.zip/review-demo/updated-final/review.html after extraction.
+
+### Check the review search
+
+Search includes evidence, collapsed details and recorded decisions. Drafts and the editing controls are excluded. The status filter still applies. To check this on a freshly generated page, run `python review_demo.py NEW_DEMO_FOLDER` and open `NEW_DEMO_FOLDER/updated/review.html`. Older HTML files keep their original script.
+
+1. Leave the status at 全部 (all). Search for `识别/提取错误`. No group in this sample has that decision. Expect zero results and zero selected after pressing 选中可见分组 (select visible).
+2. Search for `有意版本变化`. Only the historical decision on PO-001 should match. That row has no editor.
+3. Search for `ＰＯ－００３` with full-width characters. Expect one stale row. Its renamed source should also be findable by `renamed-PO-003-A.pdf` while the evidence is collapsed.
+4. Clear the search. All 18 groups should return.
