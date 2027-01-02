@@ -134,7 +134,22 @@ JS=r"""
 (()=>{const root=document.querySelector('#review-session'), rows=[...document.querySelectorAll('.review-row')], msg=document.querySelector('#message'),filter=document.querySelector('#status-filter'),q=document.querySelector('#review-search');
 const current=()=>rows.filter(r=>r.dataset.token);
 const chosen=()=>current().filter(r=>r.querySelector('.batch-check').checked);
-function refresh(){const term=q.value.normalize('NFKC').toLowerCase().trim();let n=0;for(const r of rows){const show=(filter.value==='all'||filter.value===r.dataset.state)&&(!term||r.textContent.normalize('NFKC').toLowerCase().includes(term));r.classList.toggle('hidden',!show);n+=show?1:0}document.querySelector('#review-visible').textContent=n+' 个分组显示';document.querySelector('#selected-count').textContent=chosen().length+' 个分组已选；'+current().filter(r=>r.querySelector('.decision').value).length+' 项草稿';}
+// Index the snapshot once. Choices offered by the editor are not recorded decisions.
+const searchText=new Map(rows.map(row=>{
+    const fields=Array.from(row.children).filter(el=>!el.classList.contains('review-editor'));
+    return [row,fields.map(el=>el.textContent).join(' ').normalize('NFKC').toLowerCase()];
+}));
+function refresh(){
+    const term=q.value.normalize('NFKC').toLowerCase().trim();
+    let n=0;
+    for(const r of rows){
+        const show=(filter.value==='all'||filter.value===r.dataset.state)&&(!term||searchText.get(r).includes(term));
+        r.classList.toggle('hidden',!show);
+        n+=show?1:0;
+    }
+    document.querySelector('#review-visible').textContent=n+' 个分组显示';
+    document.querySelector('#selected-count').textContent=chosen().length+' 个分组已选；'+current().filter(r=>r.querySelector('.decision').value).length+' 项草稿';
+}
 filter.addEventListener('change',refresh);q.addEventListener('input',refresh);for(const r of current()){r.querySelector('.batch-check').addEventListener('change',refresh);r.querySelector('.decision').addEventListener('change',refresh)}
 document.querySelector('#select-visible').addEventListener('click',()=>{for(const r of current())if(!r.classList.contains('hidden'))r.querySelector('.batch-check').checked=true;refresh()})
 document.querySelector('#clear-selected').addEventListener('click',()=>{for(const r of current())r.querySelector('.batch-check').checked=false;refresh()})
